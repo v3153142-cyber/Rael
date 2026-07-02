@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAEL</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #ffb6c9;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+      padding: 1.5rem;
+      margin: 0;
+      position: relative;
+    }
+
+    /* main card – soft pink glow */
+    .love-card {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 240, 245, 0.85);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 60px 60px 60px 60px;
+      box-shadow: 0 25px 45px rgba(255, 80, 120, 0.25),
+                  0 0 0 2px #ffd9e4 inset,
+                  0 0 0 4px #ffeef2 inset;
+      padding: 2.5rem 2rem;
+      transition: all 0.2s ease;
+      text-align: center;
+      border: 1px solid #ffb3c6;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #a1354b;
+      letter-spacing: -0.5px;
+      text-shadow: 2px 2px 0 #ffd9e4, 4px 4px 0 rgba(255, 100, 130, 0.2);
+      margin-bottom: 0.4rem;
+      word-break: break-word;
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #b34a5e;
+      background: rgba(255, 220, 230, 0.6);
+      display: inline-block;
+      padding: 0.3rem 1.8rem;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      margin-bottom: 2rem;
+      border: 1px solid #ffb0c3;
+      letter-spacing: 0.3px;
+    }
+
+    /* question area */
+    .question-box {
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 100px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #ffa5bb;
+      box-shadow: 0 6px 0 #ff8aa5;
+    }
+
+    .question-box p {
+      font-size: 2rem;
+      font-weight: 500;
+      color: #861f38;
+      margin: 0;
+    }
+
+    .question-box span {
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* button container */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin: 2rem 0 2.5rem;
+      position: relative;
+    }
+
+    /* YES button – big, juicy, easy to click */
+    .btn-yes {
+      background: #ff7b9c;
+      border: none;
+      padding: 1rem 3.2rem;
+      border-radius: 120px;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 2px 0 #a13a50;
+      box-shadow: 0 12px 0 #b3425e, 0 8px 20px rgba(255, 40, 80, 0.4);
+      cursor: pointer;
+      transition: all 0.08s linear;
+      letter-spacing: 1px;
+      border: 2px solid #ffb0c6;
+      flex: 0 1 auto;
+      min-width: 150px;
+      transform: scale(1);
+      position: relative;
+      z-index: 10;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.02);
+      background: #ff6b92;
+      box-shadow: 0 12px 0 #a1354b, 0 10px 25px rgba(255, 30, 70, 0.5);
+    }
+
+    .btn-yes:active {
+      transform: scale(0.97);
+      box-shadow: 0 6px 0 #a1354b;
+      margin-top: 6px;
+    }
+
+    /* NO button – escapes anywhere on the page */
+    .btn-no {
+      background: #c9c1c5;
+      border: none;
+      padding: 1rem 2.8rem;
+      border-radius: 120px;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #3d2c32;
+      box-shadow: 0 10px 0 #8f7e84, 0 6px 16px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: none;
+      border: 2px solid #d6c9ce;
+      flex: 0 1 auto;
+      min-width: 130px;
+      letter-spacing: 0.5px;
+      background: #d9cbd0;
+      position: fixed;
+      z-index: 9999;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .btn-no:hover {
+      background: #bfb0b6;
+      box-shadow: 0 10px 0 #7a6a70;
+    }
+
+    /* hide yes/no after click */
+    .btn-group.hidden {
+      display: none;
+    }
+
+    /* second step – meeting place */
+    .meeting-section {
+      display: none;
+      margin-top: 1.5rem;
+      background: rgba(255, 245, 248, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 80px;
+      padding: 1.8rem 1.5rem 2.2rem;
+      border: 2px solid #ffaec4;
+      box-shadow: 0 12px 0 #e07c97;
+    }
+
+    .meeting-section.show {
+      display: block;
+      animation: floatUp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(30px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .meeting-section h2 {
+      font-size: 2rem;
+      color: #871f3b;
+      margin-bottom: 0.8rem;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+    }
+
+    .meeting-section p {
+      font-size: 1.3rem;
+      color: #a13b53;
+      background: #ffeef4;
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      display: inline-block;
+      border: 1px solid #ff96b2;
+      backdrop-filter: blur(2px);
+    }
+
+    .meeting-section .info-block {
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 60px;
+      padding: 1.2rem 2rem;
+      margin: 1.2rem 0;
+      border: 1px dashed #ff7b9c;
+    }
+
+    .meeting-section .info-block span {
+      font-weight: 600;
+      color: #b3445e;
+    }
+
+    .btn-reset {
+      background: #ffb3c9;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #5f2a38;
+      box-shadow: 0 6px 0 #b45f76;
+      cursor: pointer;
+      transition: 0.06s linear;
+      margin-top: 0.8rem;
+      border: 1px solid #ff9bb6;
+    }
+
+    .btn-reset:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #b45f76;
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .love-card {
+        padding: 1.8rem 1rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      .question-box p {
+        font-size: 1.6rem;
+      }
+      .btn-yes, .btn-no {
+        font-size: 1.6rem;
+        padding: 0.8rem 1.8rem;
+        min-width: 110px;
+      }
+      .btn-group {
+        gap: 1.2rem;
+      }
+      .meeting-section h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="love-card" id="loveCard">
+    <h1>Yoh Crush wa.........</h1>
+    <div class="subtitle">✨ a little question ✨</div>
+
+    <!-- main question -->
+    <div class="question-box">
+      <p>would you like to  <span>be</span> my best friend?</p>
+    </div>
+
+    <!-- YES / NO buttons -->
+    <div class="btn-group" id="btnGroup">
+      <!-- YES – always easy to click -->
+      <button class="btn-yes" id="yesBtn">YES </button>
+    </div>
+
+    <!-- NO button is OUTSIDE the group, fixed position on page -->
+    <button class="btn-no" id="noBtn">NO</button>
+
+    <!-- meeting place section (hidden initially) -->
+    <div class="meeting-section" id="meetingSection">
+      <div style="background: #ffd9e4; border-radius: 60px; padding: 0.5rem 1.5rem; display: inline-block; margin: 0.5rem 0;">
+      </div>
+      <br>
+      <button class="btn-reset" id="resetBtn">🔄 start over</button>
+    </div>
+
+    <!-- tiny footer note -->
+    <div style="margin-top: 2rem; font-size: 0.9rem; color: #b45b70; opacity: 0.8; border-top: 1px solid #ffb3c6; padding-top: 0.8rem;">
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const btnGroup = document.getElementById('btnGroup');
+      const meetingSection = document.getElementById('meetingSection');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // Function to move NO button to a random position on the page
+      function moveNoButton() {
+        if (btnGroup.classList.contains('hidden')) return;
+
+        const btnRect = noBtn.getBoundingClientRect();
+        const btnW = btnRect.width;
+        const btnH = btnRect.height;
+
+        // Get viewport dimensions
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        // Calculate safe random position (keep button fully inside viewport)
+        const maxX = Math.max(0, vw - btnW - 10);
+        const maxY = Math.max(0, vh - btnH - 10);
+
+        let randX = Math.random() * maxX;
+        let randY = Math.random() * maxY;
+
+        // Ensure button stays within bounds
+        randX = Math.min(Math.max(randX, 5), maxX);
+        randY = Math.min(Math.max(randY, 5), maxY);
+
+        // Apply position
+        noBtn.style.left = randX + 'px';
+        noBtn.style.top = randY + 'px';
+        noBtn.style.transform = 'none';
+      }
+
+      // Initialize NO button position (centered in the card area)
+      function initNoButtonPosition() {
+        // Position it relative to the card
+        const card = document.getElementById('loveCard');
+        const cardRect = card.getBoundingClientRect();
+        const btnW = noBtn.offsetWidth || 130;
+        const btnH = noBtn.offsetHeight || 70;
+
+        // Center horizontally, slightly below the YES button
+        const x = cardRect.left + (cardRect.width / 2) - (btnW / 2);
+        const y = cardRect.top + cardRect.height * 0.6 - (btnH / 2);
+
+        noBtn.style.left = Math.max(10, x) + 'px';
+        noBtn.style.top = Math.max(10, y) + 'px';
+        noBtn.style.transform = 'none';
+      }
+
+      // Wait for layout to settle, then position
+      setTimeout(initNoButtonPosition, 50);
+
+      // Escape on mouseover (desktop)
+      noBtn.addEventListener('mouseover', function(e) {
+        if (!btnGroup.classList.contains('hidden')) {
+          moveNoButton();
+        }
+      });
+
+      // Escape on touchstart (mobile)
+      noBtn.addEventListener('touchstart', function(e) {
+        if (!btnGroup.classList.contains('hidden')) {
+          e.preventDefault();
+          moveNoButton();
+        }
+      }, { passive: false });
+
+      // Escape on click (if they manage to click)
+      noBtn.addEventListener('click', function(e) {
+        if (!btnGroup.classList.contains('hidden')) {
+          e.preventDefault();
+          moveNoButton();
+          // Move again after a tiny delay for extra difficulty
+          setTimeout(moveNoButton, 50);
+        }
+      });
+
+      // Also move when mouse enters the document (if it's near the button)
+      document.addEventListener('mousemove', function(e) {
+        if (btnGroup.classList.contains('hidden')) return;
+
+        const btnRect = noBtn.getBoundingClientRect();
+        const padding = 60; // distance from button to trigger escape
+
+        // Check if mouse is getting close to the NO button
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+
+        const btnCenterX = btnRect.left + btnRect.width / 2;
+        const btnCenterY = btnRect.top + btnRect.height / 2;
+
+        const distX = Math.abs(mouseX - btnCenterX);
+        const distY = Math.abs(mouseY - btnCenterY);
+
+        // If mouse is within 150px of the button center, move it
+        if (distX < 150 && distY < 150) {
+          moveNoButton();
+        }
+      });
+
+      // YES button – show meeting section
+      yesBtn.addEventListener('click', function() {
+        // Hide buttons
+        btnGroup.classList.add('hidden');
+        // Hide NO button
+        noBtn.style.display = 'none';
+        // Show meeting
+        meetingSection.classList.add('show');
+      });
+
+      // Reset everything
+      function resetAll() {
+        // Show buttons
+        btnGroup.classList.remove('hidden');
+        // Hide meeting
+        meetingSection.classList.remove('show');
+        // Show NO button again
+        noBtn.style.display = '';
+        // Reset position
+        setTimeout(initNoButtonPosition, 20);
+      }
+
+      resetBtn.addEventListener('click', resetAll);
+
+      // Reposition on window resize
+      window.addEventListener('resize', function() {
+        if (!btnGroup.classList.contains('hidden')) {
+          // If NO button is visible, keep it within bounds or reset
+          const btnRect = noBtn.getBoundingClientRect();
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const btnW = btnRect.width;
+          const btnH = btnRect.height;
+
+          let left = parseFloat(noBtn.style.left) || 0;
+          let top = parseFloat(noBtn.style.top) || 0;
+
+          // If button is out of bounds, reset to initial position
+          if (left + btnW > vw || top + btnH > vh || left < 0 || top < 0) {
+            initNoButtonPosition();
+          }
+        }
+      });
+
+      // Extra: also move if button gets focus (tab key)
+      noBtn.addEventListener('focus', function() {
+        if (!btnGroup.classList.contains('hidden')) {
+          moveNoButton();
+        }
+      });
+
+      // Move periodically to keep it unpredictable (every 4 seconds)
+      let intervalId = setInterval(function() {
+        if (!btnGroup.classList.contains('hidden')) {
+          // 40% chance to move randomly
+          if (Math.random() > 0.6) {
+            moveNoButton();
+          }
+        }
+      }, 3000);
+
+      // Clean up interval if needed (though not strictly necessary)
+      // Also move on page load after a moment
+      setTimeout(() => {
+        if (!btnGroup.classList.contains('hidden')) {
+          moveNoButton();
+        }
+      }, 800);
+
+      // If user clicks anywhere on the page (except YES button), move NO
+      document.addEventListener('click', function(e) {
+        if (btnGroup.classList.contains('hidden')) return;
+        if (e.target === yesBtn) return;
+        if (e.target === noBtn) {
+          // Already handled above
+          return;
+        }
+        // If click is not on NO button, maybe move it
+        if (Math.random() > 0.5) {
+          moveNoButton();
+        }
+      });
+
+      // Also move when user scrolls
+      window.addEventListener('scroll', function() {
+        if (!btnGroup.classList.contains('hidden')) {
+          if (Math.random() > 0.7) {
+            moveNoButton();
+          }
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
